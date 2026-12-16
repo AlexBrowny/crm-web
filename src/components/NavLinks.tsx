@@ -1,13 +1,17 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 interface NavLinksProps {
-  items: ReadonlyArray<{ href: "/" | "/employees"; key: "home" | "employees" }>;
+  items: ReadonlyArray<{
+    href: "/" | "/office" | "/requests" | "/clients" | "/employees";
+    key: "home" | "office" | "requests" | "clients" | "employees";
+  }>;
 }
 
-/** Верхние вкладки: активная выделена чёрной «таблеткой». */
+/** Верхние вкладки: чёрная «таблетка» плавно переезжает на выбранную вкладку. */
 export function NavLinks({ items }: NavLinksProps) {
   const t = useTranslations("nav");
   const pathname = usePathname();
@@ -22,13 +26,18 @@ export function NavLinks({ items }: NavLinksProps) {
             key={href}
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-              isActive
-                ? "bg-slate-950 text-white shadow-lg shadow-slate-950/20"
-                : "text-slate-600 hover:bg-white/70"
+            className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
+              isActive ? "text-white" : "text-slate-600 hover:text-slate-950"
             }`}
           >
-            {t(key)}
+            {isActive ? (
+              <motion.span
+                layoutId="nav-pill"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                className="absolute inset-0 rounded-full bg-slate-950 shadow-lg shadow-slate-950/25"
+              />
+            ) : null}
+            <span className="relative z-10">{t(key)}</span>
           </Link>
         );
       })}

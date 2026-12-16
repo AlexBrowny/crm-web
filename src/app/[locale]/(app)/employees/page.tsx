@@ -1,7 +1,7 @@
 import { Pencil, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { AppShell } from "@/components/AppShell";
 import { Avatar } from "@/components/Avatar";
+import { StaggerBody, StaggerRow } from "@/components/motion/Stagger";
 import { listEmployees } from "@/features/employees/service";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/session";
@@ -23,7 +23,7 @@ export default async function EmployeesPage() {
     "px-5 py-3.5 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase";
 
   return (
-    <AppShell user={user}>
+    <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-4xl font-bold tracking-tight">{t("title")}</h1>
@@ -58,7 +58,7 @@ export default async function EmployeesPage() {
               ) : null}
             </tr>
           </thead>
-          <tbody>
+          <StaggerBody>
             {visible.length === 0 ? (
               <tr>
                 <td colSpan={8} className={`${cell} text-center text-slate-500`}>
@@ -67,7 +67,7 @@ export default async function EmployeesPage() {
               </tr>
             ) : null}
             {visible.map((employee) => (
-              <tr
+              <StaggerRow
                 key={employee.id}
                 className="border-b border-white/60 transition-colors last:border-0 hover:bg-white/60"
               >
@@ -111,11 +111,11 @@ export default async function EmployeesPage() {
                     </td>
                   </>
                 ) : null}
-              </tr>
+              </StaggerRow>
             ))}
-          </tbody>
+          </StaggerBody>
         </table>
       </div>
-    </AppShell>
+    </>
   );
 }

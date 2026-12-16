@@ -43,3 +43,6 @@ next-env.d.ts
 # локальная база (PGlite) и файлы с паролями
 /.data/
 
+
+# копия воркера MapLibre (создаётся скриптом)
+/public/maplibre/

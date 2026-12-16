@@ -9,7 +9,10 @@
   },
   "nav": {
     "home": "Bosh sahifa",
-    "employees": "Xodimlar"
+    "employees": "Xodimlar",
+    "requests": "Arizalar",
+    "clients": "Mijozlar",
+    "office": "Ofis rejasi"
   },
   "roles": {
     "admin": "Admin",
@@ -39,7 +42,7 @@
     "role": "Rol",
     "noDesk": "belgilanmagan",
     "adminHint": "Siz adminsiz: xodimlarni qo‘shish va o‘zgartirish mumkin.",
-    "employeeHint": "Tez orada bu yerda kelish va ketish tugmalari paydo bo‘ladi.",
+    "employeeHint": "Kelish va ketish yuqoridagi «Mening kunim» blokida belgilanadi.",
     "goEmployees": "Xodimlarni ochish"
   },
   "employees": {
@@ -88,6 +91,216 @@
       "deskTaken": "Bu joyni boshqa xodim egallagan.",
       "selfLockout": "O‘zingizni o‘chirib yoki admin rolini olib bo‘lmaydi.",
       "notFound": "Xodim topilmadi.",
+      "unknown": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
+  },
+  "map": {
+    "hint": "Nuqta qo‘yish uchun xaritani bosing. Uni sudrab ko‘chirish mumkin.",
+    "picked": "Nuqta: {lat}, {lng}",
+    "loadFailed": "Xaritani yuklab bo‘lmadi. Internetni tekshirib, sahifani yangilang."
+  },
+  "clients": {
+    "title": "Mijozlar",
+    "subtitle": "Studiya buyurtmachilari: aloqa va xaritadagi manzil.",
+    "add": "Mijoz qo‘shish",
+    "edit": "O‘zgartirish",
+    "open": "Ochish",
+    "newTitle": "Yangi mijoz",
+    "editTitle": "Mijozni o‘zgartirish",
+    "empty": "Hozircha mijozlar yo‘q.",
+    "columns": {
+      "name": "Nomi",
+      "phone": "Telefon",
+      "address": "Manzil",
+      "requests": "Arizalar"
+    },
+    "form": {
+      "name": "Ism yoki nomi",
+      "phone": "Telefon",
+      "address": "Manzil",
+      "location": "Xaritadagi nuqta",
+      "locationRequired": "Xaritada nuqta qo‘ying.",
+      "submitNew": "Qo‘shish",
+      "submitEdit": "Saqlash"
+    },
+    "errors": {
+      "validation": "Qizil bilan belgilangan maydonlarni tekshiring.",
+      "notFound": "Mijoz topilmadi.",
+      "unknown": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
+  },
+  "requests": {
+    "title": "Arizalar",
+    "subtitle": "Mijozlarning barcha arizalari: holat, mas’ul va muddat.",
+    "subtitleMine": "Sizga biriktirilgan arizalar.",
+    "add": "Yangi ariza",
+    "edit": "O‘zgartirish",
+    "open": "Ochish",
+    "newTitle": "Yangi ariza",
+    "editTitle": "Arizani o‘zgartirish",
+    "empty": "Arizalar yo‘q.",
+    "unassigned": "Biriktirilmagan",
+    "noDue": "muddat ko‘rsatilmagan",
+    "overdue": "Muddati o‘tgan",
+    "columns": {
+      "client": "Mijoz",
+      "description": "Tavsif",
+      "status": "Holat",
+      "assignee": "Mas’ul",
+      "due": "Muddat"
+    },
+    "status": {
+      "all": "Hammasi",
+      "new": "Yangi",
+      "assigned": "Biriktirilgan",
+      "in_progress": "Jarayonda",
+      "done": "Bajarilgan"
+    },
+    "actions": {
+      "in_progress": "Ishga olish",
+      "done": "Bajarilgan deb belgilash"
+    },
+    "form": {
+      "client": "Mijoz",
+      "chooseClient": "Mijozni tanlang",
+      "noClients": "Avval mijoz qo‘shish kerak.",
+      "addClient": "Mijoz qo‘shish",
+      "description": "Tavsif",
+      "assignee": "Mas’ul",
+      "due": "Muddat",
+      "optional": "majburiy emas",
+      "status": "Holat",
+      "statusHint": "Mas’ul tanlansa, yangi ariza biriktirilgan bo‘ladi.",
+      "submitNew": "Yaratish",
+      "submitEdit": "Saqlash"
+    },
+    "errors": {
+      "validation": "Qizil bilan belgilangan maydonlarni tekshiring.",
+      "clientNotFound": "Bunday mijoz yo‘q.",
+      "assigneeInvalid": "Bu xodimni biriktirib bo‘lmaydi: u ishlamaydi yoki topilmadi.",
+      "assigneeRequired": "«Jarayonda» va «Bajarilgan» holatlari uchun mas’ul kerak.",
+      "notFound": "Ariza topilmadi.",
+      "forbidden": "Bu sizning arizangiz emas.",
+      "invalidTransition": "Holatni o‘zgartirib bo‘lmaydi.",
+      "unknown": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
+  },
+  "office": {
+    "title": "Ofis rejasi",
+    "subtitle": "Rejani yuklang, ish joylarini bosib qo‘ying, zonalarni chizing va joylarga xodimlarni biriktiring.",
+    "subtitleReadOnly": "Ofisdagi ish joylari va zonalar qayerda joylashgani.",
+    "busy": "Saqlanmoqda…",
+    "tools": {
+      "label": "Asboblar",
+      "select": "Tanlash",
+      "desk": "Joy",
+      "zone": "Zona"
+    },
+    "hints": {
+      "select": "Tanlash uchun joy yoki zonani bosing. Tanlanganni sudrab ko‘chirish mumkin; zonaning o‘lchamini o‘zgartirish uchun burchagi bor.",
+      "desk": "Ish joyini qo‘yish uchun rejani bosing. М va ПК raqamlari o‘zi qo‘yiladi, keyin o‘zgartirish mumkin.",
+      "zone": "Rejada to‘rtburchak chizing va bu qanday zona ekanini tanlang."
+    },
+    "image": {
+      "upload": "Rejani yuklash",
+      "replace": "Rejani almashtirish",
+      "remove": "Rasmni olib tashlash"
+    },
+    "random": {
+      "button": "Tasodifiy reja",
+      "confirm": "Joylar, zonalar va rasm almashtiriladi, xodimlar joylardan ajratiladi. Davom etamizmi?",
+      "yes": "Ha",
+      "no": "Yo‘q"
+    },
+    "desk": {
+      "title": "Ish joyi",
+      "code": "Joy raqami",
+      "pc": "Kompyuter raqami",
+      "save": "Raqamlarni saqlash",
+      "employee": "Xodim",
+      "nobody": "Biriktirilmagan",
+      "moveHint": "Xodim boshqa joyda o‘tirgan bo‘lsa, bu yerga ko‘chadi.",
+      "delete": "Joyni o‘chirish"
+    },
+    "zone": {
+      "title": "Zona",
+      "kind": "Zona turi",
+      "name": "Nomi",
+      "nameHint": "Majburiy emas. Bo‘sh bo‘lsa, zona turi yoziladi.",
+      "save": "Saqlash",
+      "delete": "Zonani o‘chirish",
+      "pickKind": "Bu qanday zona?",
+      "cancel": "Bekor qilish"
+    },
+    "kinds": {
+      "reception": "Qabulxona",
+      "kitchen": "Oshxona",
+      "meeting_room": "Muzokaralar xonasi",
+      "restroom": "Hojatxona",
+      "open_space": "Ochiq maydon",
+      "lounge": "Dam olish zonasi",
+      "server_room": "Server xonasi",
+      "storage": "Ombor",
+      "phone_booth": "Qo‘ng‘iroq kabinasi"
+    },
+    "list": {
+      "title": "Ish joylari: {count}",
+      "empty": "Hozircha joylar yo‘q. «Joy» ni tanlab, rejani bosing.",
+      "free": "bo‘sh"
+    },
+    "readOnly": {
+      "mine": "Sizning joyingiz: {code} · {pc}",
+      "noDesk": "Sizga hozircha ish joyi biriktirilmagan."
+    },
+    "errors": {
+      "validation": "Kiritilgan qiymatlarni tekshiring.",
+      "codeTaken": "Bunday joy raqami allaqachon bor.",
+      "pcTaken": "Bunday kompyuter raqami allaqachon bor.",
+      "notFound": "Topilmadi: ehtimol, allaqachon o‘chirilgan. Sahifani yangilang.",
+      "employeeInvalid": "Bu xodimni biriktirib bo‘lmaydi: u ishlamaydi yoki topilmadi.",
+      "imageInvalid": "PNG, JPEG yoki WebP rasm kerak, kamida 100×100 piksel.",
+      "imageTooLarge": "Fayl juda katta: ko‘pi bilan 5 MB.",
+      "unknown": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
+  },
+  "attendance": {
+    "gate": {
+      "greeting": "Assalomu alaykum, {name}!",
+      "hint": "Ishga kelganingizda tugmani bosing. Belgilamaguningizcha, boshqa bo‘limlar yopiq.",
+      "deskTitle": "Sizning ish joyingiz",
+      "deskCode": "Joy",
+      "pcCode": "Kompyuter",
+      "noDesk": "Ish joyi hozircha biriktirilmagan. Administratorga murojaat qiling.",
+      "clockOnTime": "Hozir bossangiz, kelish o‘z vaqtida yoziladi",
+      "clockLate": "Hozir bossangiz, kelish kechikish bilan yoziladi",
+      "rule": "Ish kuni 9:00 da boshlanadi. Kechikish 9:05 dan keyin hisoblanadi. Vaqt serverdan olinadi."
+    },
+    "checkIn": "Men keldim",
+    "checkOut": "Ishni tugatish",
+    "saving": "Saqlanmoqda…",
+    "today": {
+      "title": "Mening kunim",
+      "notCheckedIn": "Siz hali kelganingizni belgilamadingiz.",
+      "cameAt": "{time} da keldingiz",
+      "onTime": "O‘z vaqtida",
+      "late": "Kechikish: {minutes} daq",
+      "ended": "Ish kuni {time} da tugadi"
+    },
+    "admin": {
+      "title": "Bugungi belgilar",
+      "present": "{expected} tadan {checked} tasi keldi",
+      "missingTitle": "9:05 dan keyin belgilamaganlar",
+      "missingEmpty": "Barcha xodimlar belgilagan.",
+      "beforeThreshold": "Hozircha erta: 9:05 gacha kelish o‘z vaqtida hisoblanadi.",
+      "lateTitle": "Bugun kechikkanlar",
+      "lateEmpty": "Kechikkanlar yo‘q.",
+      "lateItem": "{minutes} daq, {time} da keldi",
+      "noDesk": "joysiz"
+    },
+    "errors": {
+      "notCheckedIn": "Avval kelganingizni belgilash kerak.",
+      "alreadyCheckedIn": "Kelish allaqachon belgilangan.",
+      "alreadyEnded": "Ish kuni allaqachon tugagan.",
       "unknown": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
     }
   }

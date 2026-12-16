@@ -35,7 +35,7 @@ export interface Employee {
 export interface DeskOption {
   id: string;
   code: string;
-  zone: string;
+  pcCode: string | null;
   occupiedBy: string | null;
 }
 
@@ -89,7 +89,7 @@ export async function listDesks(): Promise<DeskOption[]> {
     .select({
       id: desks.id,
       code: desks.code,
-      zone: desks.zone,
+      pcCode: desks.pcCode,
       occupiedBy: user.id,
     })
     .from(desks)

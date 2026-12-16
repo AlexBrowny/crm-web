@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { AmbientBackground } from "@/components/motion/AmbientBackground";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -33,7 +35,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={inter.variable}>
       <body className="min-h-screen antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <MotionProvider>
+            <AmbientBackground />
+            {children}
+          </MotionProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

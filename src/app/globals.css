@@ -55,9 +55,75 @@ body {
   color: #fff;
 }
 
+/* Карточка слегка «всплывает» при наведении */
+@utility lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 50px rgb(70 85 140 / 0.16);
+  }
+}
+
+/* План офиса: метки «выскакивают», зоны плавно проявляются */
+@keyframes plan-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes plan-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.plan-marker {
+  transform: translate(-50%, -50%);
+  animation: plan-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.plan-zone {
+  animation: plan-fade 0.5s ease both;
+}
+
 /* Плавные переходы между страницами (View Transitions API), если браузер умеет */
 @view-transition {
   navigation: auto;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: blur(6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(1.01);
+    filter: blur(6px);
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.3s ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

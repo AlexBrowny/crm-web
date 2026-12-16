@@ -15,6 +15,9 @@ interface AppShellProps {
 
 const NAV_ITEMS = [
   { href: "/", key: "home" },
+  { href: "/office", key: "office" },
+  { href: "/requests", key: "requests" },
+  { href: "/clients", key: "clients" },
   { href: "/employees", key: "employees" },
 ] as const;
 

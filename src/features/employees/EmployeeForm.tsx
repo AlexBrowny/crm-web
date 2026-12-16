@@ -120,6 +120,7 @@ export function EmployeeForm({
               return (
                 <option key={desk.id} value={desk.id} disabled={isTaken}>
                   {desk.code}
+                  {desk.pcCode ? ` · ${desk.pcCode}` : ""}
                   {isTaken ? ` (${t("form.deskTaken")})` : ""}
                 </option>
               );

@@ -60,13 +60,17 @@ export function LoginForm() {
         />
       </motion.div>
 
-      {state.error ? (
-        <p
+      {state.error && !isPending ? (
+        // Сообщение «встряхивается» при каждой неудачной попытке
+        <motion.p
           role="alert"
+          initial={{ opacity: 0, x: 0 }}
+          animate={{ opacity: 1, x: [0, -10, 10, -6, 6, 0] }}
+          transition={{ duration: 0.5 }}
           className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700 ring-1 ring-rose-200"
         >
           {t(`errors.${state.error}`)}
-        </p>
+        </motion.p>
       ) : null}
 
       <motion.button

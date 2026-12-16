@@ -8,6 +8,34 @@
       "when": 1797091254525,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797432583543,
+      "tag": "0001_clients_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797433400619,
+      "tag": "0002_office_plan",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797433405938,
+      "tag": "0003_desks_pc_code",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797434151183,
+      "tag": "0004_attendance",
+      "breakpoints": true
     }
   ]
 }

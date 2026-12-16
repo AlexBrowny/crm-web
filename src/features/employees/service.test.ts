@@ -38,8 +38,8 @@ async function signIn(username: string, password: string) {
 beforeAll(async () => {
   await runMigrations();
   await db.insert(desks).values([
-    { id: "t-desk-1", code: "T-01", x: 0, y: 0, zone: "main" },
-    { id: "t-desk-2", code: "T-02", x: 1, y: 0, zone: "main" },
+    { id: "t-desk-1", code: "T-01", pcCode: "ПК-T1", x: 0.1, y: 0.1 },
+    { id: "t-desk-2", code: "T-02", pcCode: "ПК-T2", x: 0.2, y: 0.1 },
   ]);
 });
 

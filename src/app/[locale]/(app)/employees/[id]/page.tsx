@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { AppShell } from "@/components/AppShell";
 import { updateEmployeeAction } from "@/features/employees/actions";
 import { EmployeeForm } from "@/features/employees/EmployeeForm";
 import { getEmployee, listDesks } from "@/features/employees/service";
@@ -23,7 +22,7 @@ export default async function EditEmployeePage({
   if (!employee) notFound();
 
   return (
-    <AppShell user={admin}>
+    <>
       <h1 className="text-4xl font-bold tracking-tight">{t("editTitle")}</h1>
       <div className="glass mt-6 max-w-3xl rounded-[1.75rem] p-6">
         <EmployeeForm
@@ -43,6 +42,6 @@ export default async function EditEmployeePage({
           }}
         />
       </div>
-    </AppShell>
+    </>
   );
 }
