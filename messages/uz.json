@@ -1,0 +1,94 @@
+{
+  "common": {
+    "appName": "Ofis-CRM",
+    "logout": "Chiqish",
+    "language": "Til",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "back": "Orqaga"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "employees": "Xodimlar"
+  },
+  "roles": {
+    "admin": "Admin",
+    "employee": "Xodim"
+  },
+  "login": {
+    "title": "Ofis-CRM tizimiga kirish",
+    "subtitle": "Administrator bergan login va parolni kiriting.",
+    "username": "Login",
+    "password": "Parol",
+    "submit": "Kirish",
+    "submitting": "Kirilmoqda…",
+    "tagline": "Kim ofisda, kim safarda, kim kechikdi: hammasi bir joyda.",
+    "point1": "Kelish va ketish ikki bosishda",
+    "point2": "Ofis rejasi va hamkasblar holati",
+    "point3": "Bir daqiqada Excel hisobot",
+    "errors": {
+      "invalid": "Login yoki parol noto‘g‘ri.",
+      "tooMany": "Urinishlar juda ko‘p. Bir daqiqa kutib, qayta urinib ko‘ring.",
+      "unknown": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+    }
+  },
+  "home": {
+    "greeting": "Assalomu alaykum, {name}!",
+    "position": "Lavozim",
+    "desk": "Ish joyi",
+    "role": "Rol",
+    "noDesk": "belgilanmagan",
+    "adminHint": "Siz adminsiz: xodimlarni qo‘shish va o‘zgartirish mumkin.",
+    "employeeHint": "Tez orada bu yerda kelish va ketish tugmalari paydo bo‘ladi.",
+    "goEmployees": "Xodimlarni ochish"
+  },
+  "employees": {
+    "title": "Xodimlar",
+    "subtitle": "Studiya xodimlari va ularning ish joylari ro‘yxati.",
+    "add": "Xodim qo‘shish",
+    "edit": "O‘zgartirish",
+    "newTitle": "Yangi xodim",
+    "editTitle": "Xodimni o‘zgartirish",
+    "empty": "Hozircha xodimlar yo‘q.",
+    "columns": {
+      "name": "Ism",
+      "position": "Lavozim",
+      "department": "Bo‘lim",
+      "desk": "Joy",
+      "username": "Login",
+      "role": "Rol",
+      "status": "Holat"
+    },
+    "status": {
+      "active": "Ishlamoqda",
+      "inactive": "O‘chirilgan"
+    },
+    "form": {
+      "name": "Ism va familiya",
+      "position": "Lavozim",
+      "department": "Bo‘lim",
+      "departmentOptional": "majburiy emas",
+      "username": "Login",
+      "usernameHint": "Lotin harflari, raqamlar, nuqta, chiziqcha yoki _ (3–32 belgi)",
+      "password": "Parol",
+      "passwordHintNew": "Kamida 8 belgi",
+      "passwordHintEdit": "O‘zgartirmaslik uchun bo‘sh qoldiring",
+      "desk": "Ish joyi",
+      "noDesk": "Belgilanmagan",
+      "deskTaken": "band",
+      "role": "Rol",
+      "isActive": "Tizimga kira oladi",
+      "selfHint": "O‘zingizning rolingiz va kirish huquqingizni o‘zgartirib bo‘lmaydi.",
+      "submitNew": "Qo‘shish",
+      "submitEdit": "Saqlash"
+    },
+    "errors": {
+      "validation": "Qizil bilan belgilangan maydonlarni tekshiring.",
+      "usernameTaken": "Bu login band.",
+      "deskTaken": "Bu joyni boshqa xodim egallagan.",
+      "selfLockout": "O‘zingizni o‘chirib yoki admin rolini olib bo‘lmaydi.",
+      "notFound": "Xodim topilmadi.",
+      "unknown": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
+  }
+}
