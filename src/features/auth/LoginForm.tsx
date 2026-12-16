@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2 } from "lucide-react";
 import { motion } from "motion/react";
@@ -8,7 +8,7 @@ import { loginAction } from "./actions";
 import { INITIAL_LOGIN_STATE } from "./types";
 
 const fieldClass =
-  "mt-1.5 w-full rounded-xl border-0 bg-white px-4 py-3 text-sm shadow-sm ring-1 ring-slate-200 transition focus:ring-2 focus:ring-indigo-500 focus:outline-none";
+  "mt-1.5 w-full rounded-2xl border-0 bg-white/85 px-4 py-3 text-sm shadow-sm ring-1 ring-white transition focus:ring-2 focus:ring-slate-950 focus:outline-none";
 
 export function LoginForm() {
   const t = useTranslations("login");
@@ -75,7 +75,7 @@ export function LoginForm() {
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-700 disabled:opacity-70"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-950/25 disabled:opacity-70"
       >
         {isPending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
         {isPending ? t("submitting") : t("submit")}
@@ -83,3 +83,4 @@ export function LoginForm() {
     </motion.form>
   );
 }
+

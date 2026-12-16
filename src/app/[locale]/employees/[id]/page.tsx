@@ -24,8 +24,8 @@ export default async function EditEmployeePage({
 
   return (
     <AppShell user={admin}>
-      <h1 className="text-2xl font-bold tracking-tight">{t("editTitle")}</h1>
-      <div className="mt-6 max-w-3xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <h1 className="text-4xl font-bold tracking-tight">{t("editTitle")}</h1>
+      <div className="glass mt-6 max-w-3xl rounded-[1.75rem] p-6">
         <EmployeeForm
           mode="edit"
           action={updateEmployeeAction.bind(null, employee.id)}

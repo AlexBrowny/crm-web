@@ -1,5 +1,6 @@
 "use client";
 
+import { Layers } from "lucide-react";
 import {
   motion,
   MotionConfig,
@@ -13,8 +14,8 @@ import type { PointerEvent } from "react";
 const POINTS = ["point1", "point2", "point3"] as const;
 
 /**
- * Левая панель входа: плавающие световые пятна, которые слегка
- * следуют за курсором (параллакс). При «уменьшить движение» всё статично.
+ * Левая часть входа: цветные световые пятна слегка следуют за курсором
+ * (параллакс). При «уменьшить движение» всё статично.
  */
 export function LoginBackdrop() {
   const t = useTranslations("login");
@@ -40,27 +41,28 @@ export function LoginBackdrop() {
     <MotionConfig reducedMotion="user">
       <div
         onPointerMove={handlePointerMove}
-        className="relative hidden overflow-hidden bg-slate-950 p-12 text-white lg:flex lg:flex-col lg:justify-between"
+        className="relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between"
       >
         <motion.div
           aria-hidden
           style={{ x: farX, y: farY }}
-          className="absolute -top-24 -left-24 size-96 rounded-full bg-indigo-600/50 blur-3xl"
+          className="absolute -top-24 -left-24 size-96 rounded-full bg-sky-400/40 blur-3xl"
         />
         <motion.div
           aria-hidden
           style={{ x: nearX, y: nearY }}
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -right-20 bottom-10 size-96 rounded-full bg-fuchsia-500/30 blur-3xl"
+          className="absolute -right-10 bottom-10 size-96 rounded-full bg-rose-300/50 blur-3xl"
         />
         <motion.div
           aria-hidden
           style={{ x: farX, y: nearY }}
-          className="absolute top-1/2 left-1/3 size-64 rounded-full bg-cyan-400/20 blur-3xl"
+          className="absolute top-1/2 left-1/3 size-64 rounded-full bg-violet-300/40 blur-3xl"
         />
 
-        <p className="relative text-lg font-bold tracking-tight">
+        <p className="relative flex items-center gap-2.5 text-xl font-bold tracking-tight">
+          <Layers className="size-7" aria-hidden />
           {tCommon("appName")}
         </p>
 
@@ -69,20 +71,20 @@ export function LoginBackdrop() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="max-w-md text-4xl leading-tight font-bold tracking-tight"
+            className="max-w-md text-5xl leading-[1.1] font-bold tracking-tight"
           >
             {t("tagline")}
           </motion.h2>
-          <ul className="mt-8 space-y-3 text-slate-300">
+          <ul className="mt-8 space-y-3 text-slate-600">
             {POINTS.map((key, index) => (
               <motion.li
                 key={key}
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + index * 0.12, duration: 0.5 }}
-                className="flex items-center gap-3"
+                className="glass flex w-fit items-center gap-3 rounded-full px-5 py-2.5 text-sm font-medium text-slate-800"
               >
-                <span className="size-2 rounded-full bg-indigo-400" aria-hidden />
+                <span className="size-2 rounded-full bg-slate-950" aria-hidden />
                 {t(key)}
               </motion.li>
             ))}

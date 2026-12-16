@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -15,16 +15,16 @@ interface EmployeeFormProps {
     formData: FormData,
   ) => Promise<EmployeeFormState>;
   desks: DeskOption[];
-  /** Начальные значения (при редактировании) */
+  /** РќР°С‡Р°Р»СЊРЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ (РїСЂРё СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёРё) */
   initialValues: EmployeeFormValues;
-  /** id редактируемого сотрудника: его место не считается занятым */
+  /** id СЂРµРґР°РєС‚РёСЂСѓРµРјРѕРіРѕ СЃРѕС‚СЂСѓРґРЅРёРєР°: РµРіРѕ РјРµСЃС‚Рѕ РЅРµ СЃС‡РёС‚Р°РµС‚СЃСЏ Р·Р°РЅСЏС‚С‹Рј */
   employeeId?: string;
-  /** Админ редактирует самого себя: роль и доступ менять нельзя */
+  /** РђРґРјРёРЅ СЂРµРґР°РєС‚РёСЂСѓРµС‚ СЃР°РјРѕРіРѕ СЃРµР±СЏ: СЂРѕР»СЊ Рё РґРѕСЃС‚СѓРї РјРµРЅСЏС‚СЊ РЅРµР»СЊР·СЏ */
   isSelf?: boolean;
 }
 
 const baseField =
-  "mt-1.5 w-full rounded-xl border-0 bg-white px-4 py-2.5 text-sm shadow-sm ring-1 transition focus:ring-2 focus:ring-indigo-500 focus:outline-none";
+  "mt-1.5 w-full rounded-2xl border-0 bg-white/80 px-4 py-2.5 text-sm shadow-sm ring-1 transition focus:ring-2 focus:ring-slate-950 focus:outline-none";
 
 export function EmployeeForm({
   mode,
@@ -42,7 +42,7 @@ export function EmployeeForm({
     INITIAL_EMPLOYEE_FORM_STATE,
   );
 
-  // После ошибки показываем то, что человек ввёл, а не исходные значения
+  // РџРѕСЃР»Рµ РѕС€РёР±РєРё РїРѕРєР°Р·С‹РІР°РµРј С‚Рѕ, С‡С‚Рѕ С‡РµР»РѕРІРµРє РІРІС‘Р», Р° РЅРµ РёСЃС…РѕРґРЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ
   const values = state.values ?? initialValues;
   const fieldClass = (name: string) =>
     `${baseField} ${state.invalidFields.includes(name) ? "ring-rose-400" : "ring-slate-200"}`;
@@ -180,7 +180,7 @@ export function EmployeeForm({
             <option value="employee">{tRoles("employee")}</option>
             <option value="admin">{tRoles("admin")}</option>
           </select>
-          {/* disabled-поле не отправляется, поэтому дублируем скрытым */}
+          {/* disabled-РїРѕР»Рµ РЅРµ РѕС‚РїСЂР°РІР»СЏРµС‚СЃСЏ, РїРѕСЌС‚РѕРјСѓ РґСѓР±Р»РёСЂСѓРµРј СЃРєСЂС‹С‚С‹Рј */}
           {isSelf ? <input type="hidden" name="role" value={values.role} /> : null}
         </div>
 
@@ -192,7 +192,7 @@ export function EmployeeForm({
                 name="isActive"
                 defaultChecked={values.isActive}
                 disabled={isSelf}
-                className="size-4 rounded border-slate-300 text-indigo-600"
+                className="size-4 rounded border-slate-300 text-slate-950"
               />
               {t("form.isActive")}
             </label>
@@ -211,14 +211,14 @@ export function EmployeeForm({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-colors hover:bg-indigo-700 disabled:opacity-70"
+          className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/20 transition-transform hover:-translate-y-0.5 disabled:opacity-70"
         >
           {isPending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
           {mode === "create" ? t("form.submitNew") : t("form.submitEdit")}
         </button>
         <Link
           href="/employees"
-          className="rounded-xl px-5 py-2.5 text-sm font-medium text-slate-600 ring-1 ring-slate-200 transition-colors hover:bg-slate-100"
+          className="rounded-full bg-white/80 px-6 py-3 text-sm font-medium text-slate-600 ring-1 ring-white transition-colors hover:bg-white"
         >
           {tCommon("cancel")}
         </Link>
@@ -226,3 +226,4 @@ export function EmployeeForm({
     </form>
   );
 }
+
